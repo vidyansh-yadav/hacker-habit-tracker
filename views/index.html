@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HABIT TRACKER</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <canvas id="matrixCanvas" class="matrix-rain"></canvas>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">HABIT_TRACKER</div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">HOME</a>
+                <a href="/login" class="nav-link">LOGIN</a>
+                <a href="/register" class="nav-link">REGISTER</a>
+                <a href="/dashboard" class="nav-link">DASHBOARD</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="terminal auth-box">
+            <h1 class="auth-title">HACKER HABIT TRACKER</h1>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <p style="color: var(--matrix-green); margin-bottom: 20px;">
+                    > TRACK YOUR HABITS LIKE A PRO HACKER
+                </p>
+                <div style="border: 1px solid var(--hacker-green); padding: 20px; margin: 20px 0;">
+                    <p style="color: #aaa; margin-bottom: 10px;">SYSTEM STATUS: ONLINE</p>
+                    <p style="color: #aaa; margin-bottom: 10px;">ENCRYPTION: ACTIVE</p>
+                    <p style="color: var(--matrix-green);">READY FOR MISSION</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="/login" class="btn btn-primary">LOGIN</a>
+                <a href="/register" class="btn">REGISTER</a>
+            </div>
+            <div style="margin-top: 40px; color: #666; font-size: 0.9rem; text-align: center;">
+                <p>> SYSTEM: HABIT_TRACKER_V1.0</p>
+                <p>> SECURITY: MAXIMUM</p>
+                <p>> INTERFACE: HACKER_THEME</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Matrix rain effect for homepage
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0';
+            ctx.font = `${fontSize}px monospace`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

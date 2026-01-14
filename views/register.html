@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTER - HACKER HABIT TRACKER</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/enhanced-styles.css">
+    <style>
+        /* Additional styles for register page */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 0, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(15, 240, 252, 0.1) 0%, transparent 25%);
+            z-index: -1;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-title {
+            font-size: 2.5rem;
+            color: var(--hacker-green);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .auth-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--hacker-green), transparent);
+        }
+
+        .auth-subtitle {
+            color: #aaa;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .auth-form {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.8), rgba(10, 10, 10, 0.9));
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--matrix-green);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-label::before {
+            content: '>';
+            color: var(--hacker-green);
+            font-weight: bold;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--hacker-green);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .form-input::placeholder {
+            color: #666;
+        }
+
+        .password-strength {
+            margin-top: 10px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #ff3366; }
+        .strength-medium { background: #ffa500; }
+        .strength-strong { background: var(--hacker-green); }
+
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--hacker-green), var(--matrix-green));
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .auth-button:active {
+            transform: translateY(0);
+        }
+
+        .auth-button.loading {
+            background: linear-gradient(45deg, #666, #888);
+            cursor: not-allowed;
+        }
+
+        .auth-button.loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: loading 1s infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .auth-link {
+            color: var(--matrix-green);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .auth-link:hover {
+            color: var(--hacker-green);
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .error-message {
+            color: #ff3366;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            border-radius: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        .success-message {
+            color: var(--hacker-green);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 5px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--hacker-green);
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .logo-subtext {
+            color: #aaa;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .terms-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .terms-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--hacker-green);
+        }
+
+        .terms-link {
+            color: var(--matrix-green);
+            text-decoration: none;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrixCanvas" class="matrix-rain"></canvas>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">HACKER_HABIT_TRACKER</div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">HOME</a>
+                <a href="/login" class="nav-link">LOGIN</a>
+                <a href="/register" class="nav-link active">REGISTER</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-bg"></div>
+        
+        <div class="auth-box">
+            <div class="logo-container">
+                <div class="logo-text">JOIN THE NETWORK</div>
+                <div class="logo-subtext">CREATE YOUR HACKER IDENTITY</div>
+            </div>
+            
+            <div class="auth-header">
+                <h1 class="auth-title">REQUEST CLEARANCE</h1>
+                <p class="auth-subtitle">Create your account to start tracking</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label">USERNAME</label>
+                    <input type="text" class="form-input" id="username" required 
+                           placeholder="hacker_alias">
+                    <div class="error-message" id="usernameError">
+                        Username must be 3-20 characters
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">EMAIL ADDRESS</label>
+                    <input type="email" class="form-input" id="email" required 
+                           placeholder="hacker@cyberspace.com">
+                    <div class="error-message" id="emailError">
+                        Please enter a valid email
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <input type="password" class="form-input" id="password" required 
+                           placeholder="••••••••">
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Password strength</div>
+                    <div class="error-message" id="passwordError">
+                        Password must be at least 6 characters
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">CONFIRM PASSWORD</label>
+                    <input type="password" class="form-input" id="confirmPassword" required 
+                           placeholder="••••••••">
+                    <div class="error-message" id="confirmPasswordError">
+                        Passwords do not match
+                    </div>
+                </div>
+                
+                <div class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#" class="terms-link">Terms of Service</a> and 
+                        <a href="#" class="terms-link">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <div class="error-message" id="formError">
+                    Please fix the errors above
+                </div>
+                
+                <div class="success-message" id="successMessage">
+                    Account created successfully! Redirecting...
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="auth-button" id="registerButton">
+                        CREATE ACCOUNT
+                    </button>
+                </div>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have access? <a href="/login" class="auth-link">LOGIN HERE</a></p>
+                <p style="margin-top: 10px; color: #444; font-size: 0.8rem;">
+                    > SECURITY: ENCRYPTED<br>
+                    > DATA: PRIVATE<br>
+                    > ACCESS: 24/7
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas dimensions
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Matrix characters
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+        const fontSize = 14;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = [];
+        
+        // Initialize drops
+        function initDrops() {
+            columns = Math.floor(canvas.width / fontSize);
+            drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.floor(Math.random() * canvas.height / fontSize) * fontSize;
+            }
+        }
+        
+        // Draw function
+        function draw() {
+            // Semi-transparent black rectangle to create trail effect
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.font = `${fontSize}px monospace`;
+            
+            for (let i = 0; i < drops.length; i++) {
+                // Random character
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                
+                // Gradient color from cyan to green
+                const gradient = ctx.createLinearGradient(0, drops[i], 0, drops[i] + fontSize);
+                gradient.addColorStop(0, '#0ff0fc');
+                gradient.addColorStop(1, '#00ff00');
+                
+                ctx.fillStyle = gradient;
+                ctx.fillText(char, i * fontSize, drops[i]);
+                
+                // Move drop down
+                drops[i] += fontSize;
+                
+                // Reset drop if it goes beyond canvas
+                if (drops[i] > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+            }
+        }
+        
+        // Animation loop
+        function animate() {
+            draw();
+            requestAnimationFrame(animate);
+        }
+        
+        initDrops();
+        animate();
+        
+        // Form elements
+        const form = document.getElementById('registerForm');
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const registerButton = document.getElementById('registerButton');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            return Math.min(strength, 5);
+        }
+        
+        // Update password strength
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            const strength = checkPasswordStrength(password);
+            
+            let width = 0;
+            let text = '';
+            let className = '';
+            
+            if (strength <= 2) {
+                width = 33;
+                text = 'Weak';
+                className = 'strength-weak';
+            } else if (strength === 3) {
+                width = 66;
+                text = 'Medium';
+                className = 'strength-medium';
+            } else {
+                width = 100;
+                text = 'Strong';
+                className = 'strength-strong';
+            }
+            
+            strengthBar.style.width = width + '%';
+            strengthBar.className = 'strength-bar ' + className;
+            strengthText.textContent = text;
+        });
+        
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            const errors = {
+                username: false,
+                email: false,
+                password: false,
+                confirmPassword: false
+            };
+            
+            // Username validation
+            const username = usernameInput.value.trim();
+            if (username.length < 3 || username.length > 20) {
+                document.getElementById('usernameError').classList.add('show');
+                errors.username = true;
+                isValid = false;
+            } else {
+                document.getElementById('usernameError').classList.remove('show');
+            }
+            
+            // Email validation
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').classList.add('show');
+                errors.email = true;
+                isValid = false;
+            } else {
+                document.getElementById('emailError').classList.remove('show');
+            }
+            
+            // Password validation
+            const password = passwordInput.value;
+            if (password.length < 6) {
+                document.getElementById('passwordError').classList.add('show');
+                errors.password = true;
+                isValid = false;
+            } else {
+                document.getElementById('passwordError').classList.remove('show');
+            }
+            
+            // Confirm password validation
+            const confirmPassword = confirmPasswordInput.value;
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').classList.add('show');
+                errors.confirmPassword = true;
+                isValid = false;
+            } else {
+                document.getElementById('confirmPasswordError').classList.remove('show');
+            }
+            
+            // Show/hide general error
+            if (!isValid) {
+                document.getElementById('formError').classList.add('show');
+            } else {
+                document.getElementById('formError').classList.remove('show');
+            }
+            
+            return isValid && document.getElementById('terms').checked;
+        }
+        
+        // Real-time validation
+        [usernameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+            input.addEventListener('input', function() {
+                if (document.getElementById('formError').classList.contains('show')) {
+                    validateForm();
+                }
+            });
+        });
+        
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Show loading state
+            registerButton.classList.add('loading');
+            registerButton.textContent = 'CREATING ACCOUNT...';
+            registerButton.disabled = true;
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // Show success message
+                    document.getElementById('successMessage').classList.add('show');
+                    registerButton.textContent = 'ACCOUNT CREATED ✓';
+                    registerButton.style.background = 'linear-gradient(45deg, #00ff00, #39ff14)';
+                    
+                    // Redirect to dashboard after delay
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    // Show specific error
+                    const errorMessage = data.error || 'Registration failed';
+                    if (errorMessage.includes('email')) {
+                        document.getElementById('emailError').textContent = errorMessage;
+                        document.getElementById('emailError').classList.add('show');
+                    } else if (errorMessage.includes('username')) {
+                        document.getElementById('usernameError').textContent = errorMessage;
+                        document.getElementById('usernameError').classList.add('show');
+                    } else {
+                        document.getElementById('formError').textContent = errorMessage;
+                        document.getElementById('formError').classList.add('show');
+                    }
+                    
+                    // Shake animation
+                    form.style.animation = 'shake 0.5s ease';
+                    setTimeout(() => {
+                        form.style.animation = '';
+                    }, 500);
+                }
+            } catch (error) {
+                document.getElementById('formError').textContent = 'Connection failed. Please try again.';
+                document.getElementById('formError').classList.add('show');
+                console.error('Registration error:', error);
+            } finally {
+                // Reset button
+                registerButton.classList.remove('loading');
+                registerButton.textContent = 'CREATE ACCOUNT';
+                registerButton.disabled = false;
+            }
+        });
+        
+        // Enter key support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !registerButton.disabled) {
+                form.requestSubmit();
+            }
+        });
+        
+        // Focus first input
+        window.addEventListener('load', () => {
+            usernameInput.focus();
+        });
+        
+        // Terms checkbox validation
+        document.getElementById('terms').addEventListener('change', function() {
+            if (!this.checked && document.getElementById('formError').classList.contains('show')) {
+                document.getElementById('formError').textContent = 'Please agree to the terms';
+            }
+        });
+    </script>
+</body>
+</html>
